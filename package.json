@@ -1,0 +1,27 @@
+{
+  "name": "ar-text-billboard",
+  "version": "1.0.0",
+  "description": "AR text billboard experience with interactive messages using WebXR, A-Frame, and Firebase",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "dev-node": "npx http-server -p 8000 -c-1",
+    "start": "npx http-server -p 8000 -c-1",
+    "deploy": "vercel",
+    "deploy-prod": "vercel --prod"
+  },
+  "keywords": [
+    "webxr",
+    "ar",
+    "aframe",
+    "firebase",
+    "augmented-reality",
+    "3d",
+    "text-billboard",
+    "interactive-messages"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}

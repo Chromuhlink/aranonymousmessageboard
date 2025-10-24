@@ -1,0 +1,12 @@
+PLACEHOLDER FILE
+
+This folder needs a custom-marker.patt file for AR tracking.
+
+To create your marker:
+1. Visit: https://ar-js-org.github.io/AR.js/three.js/marker-training/
+2. Upload your logo or custom image
+3. Download the .patt file
+4. Save it here as "custom-marker.patt"
+5. Delete this PLACEHOLDER.txt file
+
+See assets/README.md for detailed instructions.

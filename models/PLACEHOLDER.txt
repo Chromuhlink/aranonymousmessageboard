@@ -1,0 +1,13 @@
+PLACEHOLDER FILE
+
+This folder needs a sculpture.glb file (3D model).
+
+To add your 3D model:
+1. Create or download a 3D model in .glb format
+2. Keep file size under 5MB
+3. Save it here as "sculpture.glb"
+4. Delete this PLACEHOLDER.txt file
+
+See models/README.md for detailed instructions and resources.
+
+Quick test: You can also use A-Frame primitives in the HTML instead of a .glb file.
