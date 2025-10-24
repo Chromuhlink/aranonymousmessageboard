@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Sculpture Experience</title>
+    
+    <!-- A-Frame and AR.js -->
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+    
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader"></div>
+        <p>Loading AR Experience...</p>
+    </div>
+
+    <!-- AR Scene -->
+    <a-scene
+        embedded
+        arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 3x3;"
+        vr-mode-ui="enabled: false"
+        renderer="logarithmicDepthBuffer: true; precision: medium;"
+        loading-screen="enabled: false">
+        
+        <!-- Camera -->
+        <a-entity camera></a-entity>
+        
+        <!-- Marker -->
+        <a-marker
+            id="main-marker"
+            type="pattern"
+            url="assets/custom-marker.patt"
+            smooth="true"
+            smoothCount="5"
+            smoothTolerance="0.01"
+            smoothThreshold="2">
+            
+            <!-- 3D Sculpture Model -->
+            <a-entity
+                id="sculpture"
+                gltf-model="url(models/sculpture.glb)"
+                scale="1 1 1"
+                position="0 0 0"
+                rotation="0 0 0">
+            </a-entity>
+            
+            <!-- Text Container (Messages will be added here dynamically) -->
+            <a-entity id="text-container"></a-entity>
+        </a-marker>
+    </a-scene>
+
+    <!-- UI Controls -->
+    <div id="ui-controls">
+        <button id="toggle-messages" class="control-btn">Hide Messages</button>
+        <div id="message-count">Messages: 0</div>
+    </div>
+
+    <!-- Add Message Form -->
+    <div id="message-form-container">
+        <button id="open-form-btn" class="floating-btn">✏️</button>
+        <div id="message-form" class="hidden">
+            <h3>Add Your Message</h3>
+            <input type="text" id="message-input" placeholder="Enter your message..." maxlength="100">
+            <div class="form-buttons">
+                <button id="submit-message" class="btn-primary">Send</button>
+                <button id="cancel-message" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="firebase-init.js"></script>
+    <script src="ar-scene.js"></script>
+    <script src="ui-controls.js"></script>
+</body>
+</html>

@@ -3,16 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AR Sculpture Experience</title>
-    
+    <title>AR Text Billboard - Test</title>
+
     <!-- A-Frame and AR.js -->
     <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
     <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
-    
-    <!-- Firebase -->
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-    
+
     <!-- Styles -->
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -21,6 +17,7 @@
     <div id="loading-screen">
         <div class="loader"></div>
         <p>Loading AR Experience...</p>
+        <p style="font-size: 0.9rem; opacity: 0.8;">Point camera at marker</p>
     </div>
 
     <!-- AR Scene -->
@@ -30,57 +27,74 @@
         vr-mode-ui="enabled: false"
         renderer="logarithmicDepthBuffer: true; precision: medium;"
         loading-screen="enabled: false">
-        
+
         <!-- Camera -->
         <a-entity camera></a-entity>
-        
-        <!-- Marker -->
-        <a-marker
-            id="main-marker"
-            type="pattern"
-            url="assets/custom-marker.patt"
-            smooth="true"
-            smoothCount="5"
-            smoothTolerance="0.01"
-            smoothThreshold="2">
-            
-            <!-- 3D Sculpture Model -->
-            <a-entity
-                id="sculpture"
-                gltf-model="url(models/sculpture.glb)"
-                scale="1 1 1"
-                position="0 0 0"
-                rotation="0 0 0">
-            </a-entity>
-            
-            <!-- Text Container (Messages will be added here dynamically) -->
-            <a-entity id="text-container"></a-entity>
+
+        <!-- Marker (using default HIRO marker for easy testing) -->
+        <a-marker preset="hiro" smooth="true" smoothCount="5">
+
+            <!-- Simple 3D Object for testing (no .glb needed) -->
+            <a-box
+                position="0 0.5 0"
+                rotation="0 45 0"
+                scale="0.5 1 0.5"
+                color="#667eea"
+                animation="property: rotation; to: 0 405 0; loop: true; dur: 10000; easing: linear">
+            </a-box>
+
+            <!-- Demo Messages -->
+            <a-text
+                value="Hello AR World!"
+                position="-1 1.5 0"
+                rotation="0 0 0"
+                color="#fff"
+                align="center"
+                width="2">
+            </a-text>
+
+            <a-text
+                value="This is a test"
+                position="1 1.2 0"
+                rotation="0 0 0"
+                color="#fff"
+                align="center"
+                width="2">
+            </a-text>
+
+            <a-text
+                value="AR Text Billboard"
+                position="0 0.8 -1"
+                rotation="0 0 0"
+                color="#fff"
+                align="center"
+                width="2">
+            </a-text>
         </a-marker>
     </a-scene>
 
-    <!-- UI Controls -->
+    <!-- Info Panel -->
     <div id="ui-controls">
-        <button id="toggle-messages" class="control-btn">Hide Messages</button>
-        <div id="message-count">Messages: 0</div>
-    </div>
-
-    <!-- Add Message Form -->
-    <div id="message-form-container">
-        <button id="open-form-btn" class="floating-btn">✏️</button>
-        <div id="message-form" class="hidden">
-            <h3>Add Your Message</h3>
-            <input type="text" id="message-input" placeholder="Enter your message..." maxlength="100">
-            <div class="form-buttons">
-                <button id="submit-message" class="btn-primary">Send</button>
-                <button id="cancel-message" class="btn-secondary">Cancel</button>
-            </div>
+        <div style="background: rgba(0,0,0,0.8); padding: 1rem; border-radius: 8px;">
+            <h3 style="margin: 0 0 0.5rem 0; color: #fff;">AR Text Billboard Test</h3>
+            <p style="margin: 0; color: #fff; font-size: 0.9rem;">
+                Using default HIRO marker for easy testing
+            </p>
+            <a href="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/hiro.png"
+               target="_blank"
+               style="color: #667eea; font-size: 0.9rem;">
+                Download HIRO marker →
+            </a>
         </div>
     </div>
 
-    <!-- Scripts -->
-    <script src="config.js"></script>
-    <script src="firebase-init.js"></script>
-    <script src="ar-scene.js"></script>
-    <script src="ui-controls.js"></script>
+    <script>
+        // Hide loading screen after scene loads
+        document.querySelector('a-scene').addEventListener('loaded', function () {
+            setTimeout(() => {
+                document.getElementById('loading-screen').style.display = 'none';
+            }, 1000);
+        });
+    </script>
 </body>
 </html>
