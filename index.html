@@ -34,41 +34,48 @@
         <!-- Marker (using default HIRO marker for easy testing) -->
         <a-marker preset="hiro" smooth="true" smoothCount="5">
 
-            <!-- Simple 3D Object for testing (no .glb needed) -->
+            <!-- Monument/Post - Standing upright -->
             <a-box
-                position="0 0.5 0"
-                rotation="0 45 0"
-                scale="0.5 1 0.5"
+                position="0 0.75 0"
+                rotation="0 0 0"
+                scale="0.3 1.5 0.3"
                 color="#667eea"
-                animation="property: rotation; to: 0 405 0; loop: true; dur: 10000; easing: linear">
+                metalness="0.5"
+                roughness="0.2">
             </a-box>
 
-            <!-- Demo Messages -->
+            <!-- Text Messages - Positioned below the monument -->
             <a-text
                 value="Hello AR World!"
-                position="-1 1.5 0"
+                position="-0.8 0.2 0.3"
                 rotation="0 0 0"
-                color="#fff"
+                color="#FFD700"
                 align="center"
-                width="2">
+                width="1.5"
+                shader="flat"
+                side="double">
             </a-text>
 
             <a-text
                 value="This is a test"
-                position="1 1.2 0"
+                position="0 0.15 0.3"
                 rotation="0 0 0"
-                color="#fff"
+                color="#00FF00"
                 align="center"
-                width="2">
+                width="1.5"
+                shader="flat"
+                side="double">
             </a-text>
 
             <a-text
                 value="AR Text Billboard"
-                position="0 0.8 -1"
+                position="0.8 0.2 0.3"
                 rotation="0 0 0"
-                color="#fff"
+                color="#FFD700"
                 align="center"
-                width="2">
+                width="1.5"
+                shader="flat"
+                side="double">
             </a-text>
         </a-marker>
     </a-scene>
