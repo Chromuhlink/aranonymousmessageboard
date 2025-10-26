@@ -82,16 +82,18 @@
 
     <!-- Info Panel -->
     <div id="ui-controls">
-        <div style="background: rgba(0,0,0,0.8); padding: 1rem; border-radius: 8px;">
-            <h3 style="margin: 0 0 0.5rem 0; color: #fff;">AR Text Billboard Test</h3>
-            <p style="margin: 0; color: #fff; font-size: 0.9rem;">
-                Using default HIRO marker for easy testing
+        <div style="background: rgba(0,0,0,0.9); padding: 1rem; border-radius: 8px; max-width: 90vw;">
+            <h3 style="margin: 0 0 0.5rem 0; color: #fff; font-size: 1.1rem;">AR Text Billboard</h3>
+            <p style="margin: 0 0 0.5rem 0; color: #fff; font-size: 0.85rem;">
+                Point camera at this marker:
             </p>
-            <a href="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/hiro.png"
-               target="_blank"
-               style="color: #667eea; font-size: 0.9rem;">
-                Download HIRO marker →
-            </a>
+            <img src="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/hiro.png"
+                 alt="HIRO Marker"
+                 style="width: 150px; height: 150px; display: block; margin: 0.5rem auto; background: white; padding: 10px; border-radius: 4px; border: 2px solid #667eea;">
+            <button id="toggle-marker"
+                    style="width: 100%; padding: 0.5rem; margin-top: 0.5rem; background: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9rem;">
+                Hide Marker
+            </button>
         </div>
     </div>
 
@@ -101,6 +103,17 @@
             setTimeout(() => {
                 document.getElementById('loading-screen').style.display = 'none';
             }, 1000);
+        });
+
+        // Toggle marker visibility
+        const toggleBtn = document.getElementById('toggle-marker');
+        const markerImg = document.querySelector('#ui-controls img');
+        let markerVisible = true;
+
+        toggleBtn.addEventListener('click', function() {
+            markerVisible = !markerVisible;
+            markerImg.style.display = markerVisible ? 'block' : 'none';
+            toggleBtn.textContent = markerVisible ? 'Hide Marker' : 'Show Marker';
         });
     </script>
 </body>
