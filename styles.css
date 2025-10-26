@@ -5,12 +5,22 @@
     box-sizing: border-box;
 }
 
+html {
+    height: 100%;
+    overflow: hidden;
+}
+
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    margin: 0;
+    padding: 0;
     overflow: hidden;
     position: fixed;
-    width: 100%;
-    height: 100%;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height for mobile browsers */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 /* Loading Screen */
@@ -18,8 +28,9 @@ body {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     display: flex;
     flex-direction: column;
@@ -54,10 +65,26 @@ body {
     margin-top: 20px;
 }
 
-/* AR Scene */
+/* AR Scene - Full viewport coverage */
 a-scene {
-    width: 100vw;
-    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important; /* Dynamic viewport for mobile */
+    max-width: 100vw;
+    max-height: 100vh;
+    overflow: hidden;
+}
+
+/* Ensure canvas fills properly */
+a-scene canvas {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100vw;
+    max-height: 100vh;
+    object-fit: cover;
 }
 
 /* UI Controls */
@@ -69,6 +96,10 @@ a-scene {
     display: flex;
     gap: 10px;
     align-items: center;
+    max-width: calc(100vw - 40px);
+    /* Safe area for notched devices */
+    top: max(20px, env(safe-area-inset-top));
+    left: max(20px, env(safe-area-inset-left));
 }
 
 .control-btn {
@@ -108,8 +139,8 @@ a-scene {
 /* Message Form */
 #message-form-container {
     position: fixed;
-    bottom: 30px;
-    right: 30px;
+    bottom: max(30px, env(safe-area-inset-bottom));
+    right: max(30px, env(safe-area-inset-right));
     z-index: 100;
 }
 
@@ -215,20 +246,21 @@ a-scene {
 }
 
 /* Mobile Responsiveness */
-@media (max-width: 480px) {
+@media (max-width: 768px) {
     #ui-controls {
-        top: 10px;
-        left: 10px;
-        flex-direction: column;
-        align-items: flex-start;
+        top: max(10px, env(safe-area-inset-top));
+        left: max(10px, env(safe-area-inset-left));
+        right: max(10px, env(safe-area-inset-right));
+        max-width: calc(100vw - 20px);
     }
 
     #message-form {
         width: calc(100vw - 40px);
+        max-width: 360px;
         right: auto;
         left: 50%;
         transform: translateX(-50%);
-        bottom: 70px;
+        bottom: max(70px, calc(env(safe-area-inset-bottom) + 70px));
     }
 
     #message-form.hidden {
@@ -239,6 +271,81 @@ a-scene {
         width: 50px;
         height: 50px;
         font-size: 20px;
+    }
+}
+
+/* Landscape orientation - compact UI */
+@media (max-height: 500px) and (orientation: landscape) {
+    #ui-controls {
+        top: 5px;
+        left: 5px;
+        font-size: 12px;
+        gap: 5px;
+    }
+
+    #ui-controls > div {
+        padding: 0.5rem !important;
+        max-width: 200px;
+    }
+
+    #ui-controls h3 {
+        font-size: 0.9rem !important;
+    }
+
+    #ui-controls p {
+        font-size: 0.75rem !important;
+    }
+
+    #ui-controls img {
+        width: 100px !important;
+        height: 100px !important;
+    }
+
+    #ui-controls button {
+        padding: 0.3rem !important;
+        font-size: 0.75rem !important;
+    }
+
+    .floating-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    #message-form-container {
+        bottom: 10px;
+        right: 10px;
+    }
+}
+
+/* Portrait orientation - full UI */
+@media (orientation: portrait) {
+    #ui-controls {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Tablet and larger */
+@media (min-width: 769px) {
+    #ui-controls {
+        max-width: 400px;
+    }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+    #ui-controls {
+        font-size: 0.8rem;
+    }
+
+    #ui-controls > div {
+        padding: 0.75rem !important;
+    }
+
+    #ui-controls img {
+        width: 120px !important;
+        height: 120px !important;
     }
 }
 
